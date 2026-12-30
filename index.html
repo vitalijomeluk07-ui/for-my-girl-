@@ -4,120 +4,496 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100817">
 <title>Для моей Дианы ❤️</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- min-height:100vh;overflow-x:hidden;
- background:radial-gradient(ellipse at top,#40152f,#180b20 65%,#090711);
- color:white;font-family:Georgia,serif;text-align:center;
- padding:35px 16px 50px
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.snow{position:fixed;top:-15px;color:white;opacity:.75;pointer-events:none;z-index:0;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.content{position:relative;z-index:1;max-width:550px;margin:auto}
-.small-title{color:#ffc2dc;letter-spacing:4px;font-size:12px;text-transform:uppercase;margin-top:15px}
-h1{font-size:clamp(32px,8vw,49px);font-weight:normal;margin:15px 0 8px;color:#ffe5ef;text-shadow:0 0 20px #ff4f91}
-.subtitle{color:#e8b7cd;font-size:16px;margin-bottom:10px}
-.heart-wrap{width:min(88vw,390px);margin:20px auto 10px;animation:heartbeat 1.7s ease-in-out infinite;filter:drop-shadow(0 0 18px #ff3989)}
-.heart{width:100%;height:auto;overflow:visible}
-.heart-words{font-family:Georgia,serif;font-size:17px;fill:#fff0f6;letter-spacing:1px;opacity:.95}
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 15%{transform:scale(1.055)}
- 30%{transform:scale(1)}
- 45%{transform:scale(1.035)}
- 60%{transform:scale(1)}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #32152f 0%, #180e20 48%, #0b0913 100%);
+  color: #fff;
+  font-family: Georgia, serif;
+  text-align: center;
 }
-.hint{color:#f5c1d8;font-size:13px;margin:12px 0 35px}
-.message{
- background:rgba(255,225,239,.08);
- border:1px solid rgba(255,174,211,.3);
- border-radius:22px;padding:27px 23px;
- box-shadow:0 0 35px rgba(255,47,130,.12);
- backdrop-filter:blur(8px)
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
 }
-.message h2{color:#ffb6d5;font-size:25px;font-weight:normal;margin-bottom:20px}
-.message p{color:#f6dce8;line-height:1.8;font-size:16px;margin-bottom:13px}
-.signature{color:#ffb6d5!important;font-size:19px!important;margin-top:23px}
-.footer{color:#a9859c;font-size:12px;margin-top:28px;letter-spacing:1px}
-button{
- background:linear-gradient(135deg,#ff6ca8,#d92c79);
- border:none;border-radius:30px;padding:14px 26px;
- color:white;font-size:15px;margin-top:24px;cursor:pointer;
- box-shadow:0 0 20px #ff4b94
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .75;
+  animation: snowfall linear infinite;
 }
-#surprise{display:none;color:#ffd1e4;font-size:17px;line-height:1.7;margin-top:20px;animation:appear 1s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  padding: 48px 14px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.small-title {
+  color: #e8b8d8;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+h1 {
+  font-size: clamp(27px, 8vw, 39px);
+  font-weight: normal;
+  color: #ffe4f2;
+  text-shadow: 0 0 25px #ff6bba;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #d7b7d1;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+#heartCanvas {
+  display: block;
+  width: min(100%, 430px);
+  height: 340px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.under-heart {
+  color: #f4c5df;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-top: -3px;
+  margin-bottom: 25px;
+  opacity: .9;
+}
+
+button {
+  border: 1px solid rgba(255, 190, 225, .65);
+  background: linear-gradient(135deg, #d94d96, #a52e79);
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  padding: 15px 29px;
+  border-radius: 40px;
+  box-shadow: 0 0 25px rgba(255, 65, 166, .35);
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:hover {
+  box-shadow: 0 0 35px rgba(255, 65, 166, .65);
+}
+
+#surprise {
+  display: none;
+  width: min(100%, 430px);
+  margin-top: 34px;
+  padding: 25px 18px;
+  border: 1px solid rgba(255, 180, 220, .3);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .055);
+  box-shadow: 0 0 35px rgba(255, 70, 160, .12);
+  animation: appear 1s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#surprise h2 {
+  color: #ffb8db;
+  font-size: 27px;
+  font-weight: normal;
+  margin-bottom: 19px;
+}
+
+.message {
+  color: #f8e6f0;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.signature {
+  color: #ffacd5;
+  font-size: 21px;
+  margin-top: 22px;
+}
+
+.music-title {
+  color: #e8bdd7;
+  font-size: 14px;
+  margin: 28px 0 12px;
+}
+
+.spotify {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 13px;
+}
+
+.spotify-link {
+  display: inline-block;
+  color: #ffc3e2;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer {
+  margin-top: 35px;
+  color: #b994ae;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 370px) {
+  #heartCanvas {
+    height: 300px;
+  }
+  main {
+    padding-top: 35px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div id="snow-container"></div>
-<main class="content">
- <div class="small-title">A little piece of my heart</div>
- <h1>Для моей Дианы</h1>
- <div class="subtitle">Одно сердце. Тысячи способов сказать одно и то же.</div>
 
- <div class="heart-wrap">
-  <svg class="heart" viewBox="0 0 512 470" xmlns="http://www.w3.org/2000/svg">
-   <defs>
-    <clipPath id="heartClip">
-     <path d="M256 450 C220 410 25 280 25 150 C25 45 165 5 256 115 C347 5 487 45 487 150 C487 280 292 410 256 450Z"/>
-    </clipPath>
-    <linearGradient id="heartColor" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#ff9bc6"/>
-     <stop offset="50%" stop-color="#ed397e"/>
-     <stop offset="100%" stop-color="#9f174f"/>
-    </linearGradient>
-   </defs>
-   <path d="M256 450 C220 410 25 280 25 150 C25 45 165 5 256 115 C347 5 487 45 487 150 C487 280 292 410 256 450Z" fill="url(#heartColor)"/>
-   <g clip-path="url(#heartClip)" class="heart-words">
-    <text x="20" y="115">I LOVE YOU • TE AMO • JE T'AIME</text>
-    <text x="20" y="145">Я ТЕБЯ ЛЮБЛЮ • TI AMO</text>
-    <text x="20" y="175">ICH LIEBE DICH • 사랑해</text>
-    <text x="20" y="205">Я ТЕБЕ КОХАЮ • LOVE YOU</text>
-    <text x="20" y="235">愛してる • TE QUIERO</text>
-    <text x="20" y="265">ILY • Я ТЕБЯ ЛЮБЛЮ</text>
-    <text x="20" y="295">EU TE AMO • TI AMO</text>
-    <text x="20" y="325">MON AMOUR • I LOVE YOU</text>
-    <text x="20" y="355">Я ТЕБЯ ЛЮБЛЮ • TE AMO</text>
-    <text x="20" y="385">FOREVER • ALWAYS • ❤️</text>
-   </g>
-  </svg>
- </div>
+<div class="snow" id="snow"></div>
 
- <div class="hint">Каждое слово здесь — о тебе ❤️</div>
+<main>
 
- <section class="message">
-  <h2>Моя любимая Диана</h2>
-  <p>Знаешь, я не всегда умею правильно подбирать слова, но есть кое-что, в чём я уверен.</p>
-  <p>Я очень рад, что мы снова нашли друг друга. Мне дороги наши объятия, наши разговоры, наши смешные моменты и даже простое время рядом.</p>
-  <p>Мне не нужно ничего идеального. Я просто хочу, чтобы мы были счастливы, поддерживали друг друга и создавали свои маленькие воспоминания.</p>
-  <p>Пусть впереди у нас будет ещё очень много совместных дней, приключений, улыбок и поводов обниматься.</p>
-  <p>Спасибо, что ты есть в моей жизни. Я люблю тебя. ❤️</p>
-  <p class="signature">Твой ❤️</p>
- </section>
+  <div class="small-title">A little something for you</div>
 
- <button onclick="showSurprise()">Нажми сюда ❤️</button>
- <div id="surprise">И если бы мне пришлось выбирать снова, я бы всё равно хотел встретить именно тебя. ❤️</div>
- <div class="footer">MADE WITH LOVE • 2027</div>
+  <h1>Для моей Дианы ❤️</h1>
+
+  <div class="subtitle">
+    Одно чувство на всех языках мира
+  </div>
+
+  <canvas id="heartCanvas"></canvas>
+
+  <div class="under-heart">
+    Ты — моё самое красивое совпадение.
+  </div>
+
+  <button onclick="showSurprise()">
+    Нажми сюда ❤️
+  </button>
+
+  <section id="surprise">
+
+    <h2>Для тебя, любимая</h2>
+
+    <div class="message">
+      Диана, я хочу, чтобы ты знала одну вещь.
+
+      <br><br>
+
+      Мне не нужны тысячи причин,
+      чтобы выбирать тебя.
+      Мне достаточно просто быть рядом,
+      обнимать тебя, смеяться вместе
+      и создавать наши маленькие моменты.
+
+      <br><br>
+
+      Я не знаю, что приготовит нам будущее,
+      но я очень хочу проживать его вместе с тобой.
+
+      <br><br>
+
+      Спасибо, что ты есть в моей жизни.
+      Ты для меня намного больше,
+      чем можно описать словами.
+    </div>
+
+    <div class="signature">
+      Я тебя люблю ❤️
+    </div>
+
+    <div class="music-title">
+      Наша песня — The Smiths
+      <br>
+      There Is a Light That Never Goes Out
+    </div>
+
+    <iframe
+      class="spotify"
+      src="https://open.spotify.com/embed/track/5XuomxDuphR0zmL943NO8Z?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <a class="spotify-link"
+       href="https://open.spotify.com/track/5XuomxDuphR0zmL943NO8Z"
+       target="_blank">
+       Открыть песню в Spotify
+    </a>
+
+  </section>
+
+  <footer>
+    MADE WITH LOVE ❤️
+  </footer>
+
 </main>
 
 <script>
-const snow=document.getElementById("snow-container");
-for(let i=0;i<35;i++){
- const flake=document.createElement("div");
- flake.className="snow";
- flake.textContent="❄";
- flake.style.left=Math.random()*100+"vw";
- flake.style.fontSize=(8+Math.random()*14)+"px";
- flake.style.animationDuration=(6+Math.random()*10)+"s";
- flake.style.animationDelay=(-Math.random()*15)+"s";
- snow.appendChild(flake);
+
+// СЛОВА НА РАЗНЫХ ЯЗЫКАХ
+
+const words = [
+  "I LOVE YOU",
+  "Я ТЕБЯ ЛЮБЛЮ",
+  "Я ТЕБЕ КОХАЮ",
+  "JE T'AIME",
+  "TE AMO",
+  "ICH LIEBE DICH",
+  "TI AMO",
+  "愛してる",
+  "사랑해",
+  "我爱你",
+  "Я ЛЮБЛЮ ТЕБЯ",
+  "EU TE AMO",
+  "ILY",
+  "SENI SEVIYORUM",
+  "MĚL TĚ RÁD",
+  "OBICHAM TE",
+  "KOCHAM CIĘ",
+  "VOLIM TE",
+  "SARANGHAE",
+  "MAHAL KITA",
+  "ANA BEHIBBAK",
+  "IK HOU VAN JOU",
+  "MINÄ RAKASTAN SINUA",
+  "AISHITERU",
+  "TE QUIERO",
+  "LOVE YOU",
+  "Я КОХАЮ ТЕБЕ",
+  "MOHABBAT",
+  "NDAKUDA",
+  "T'AMO",
+  "S'AGAPO",
+  "RÁD TĚ MÁM",
+  "MI AMOR",
+  "❤️"
+];
+
+// СОЗДАНИЕ ФОРМЫ СЕРДЦА
+
+const canvas = document.getElementById("heartCanvas");
+const ctx = canvas.getContext("2d");
+
+let points = [];
+let startTime = null;
+
+function makeHeart() {
+  const polygon = [];
+
+  for (let i = 0; i <= 400; i++) {
+    const t = Math.PI * 2 * i / 400;
+
+    const x = 16 * Math.pow(Math.sin(t), 3);
+
+    const y =
+      13 * Math.cos(t) -
+      5 * Math.cos(2*t) -
+      2 * Math.cos(3*t) -
+      Math.cos(4*t);
+
+    polygon.push({
+      x: x / 18,
+      y: y / 18
+    });
+  }
+
+  function inside(x, y) {
+    let c = false;
+
+    for (let i = 0, j = polygon.length - 1;
+         i < polygon.length; j = i++) {
+
+      const a = polygon[i];
+      const b = polygon[j];
+
+      if (
+        ((a.y > y) !== (b.y > y)) &&
+        (x < (b.x-a.x) * (y-a.y) / (b.y-a.y) + a.x)
+      ) {
+        c = !c;
+      }
+    }
+
+    return c;
+  }
+
+  points = [];
+
+  for (let y = -0.95; y <= 0.95; y += 0.105) {
+    for (let x = -0.95; x <= 0.95; x += 0.105) {
+      if (inside(x, y)) {
+        points.push({x, y});
+      }
+    }
+  }
+
+  // Перемешиваем точки, чтобы слова появлялись постепенно
+  points.sort(() => Math.random() - 0.5);
 }
-function showSurprise(){
- document.getElementById("surprise").style.display="block";
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+
+function drawHeart(time) {
+  if (!startTime) startTime = time;
+
+  const elapsed = (time - startTime) / 1000;
+
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+
+  ctx.clearRect(0, 0, w, h);
+
+  const scale = Math.min(w * 0.45, h * 0.46);
+
+  const pulse = 1 + Math.sin(elapsed * 2.5) * 0.018;
+
+  const centerX = w / 2;
+  const centerY = h / 2;
+
+  ctx.save();
+
+  ctx.shadowColor = "#ff5cab";
+  ctx.shadowBlur = 22;
+
+  points.forEach((p, i) => {
+
+    const delay = i * 0.022;
+    const progress = Math.max(
+      0,
+      Math.min(1, (elapsed - delay) / 0.65)
+    );
+
+    if (progress <= 0) return;
+
+    const x = centerX + p.x * scale * pulse;
+    const y = centerY - p.y * scale * pulse;
+
+    const word = words[i % words.length];
+
+    const fontSize = Math.max(6, Math.min(10, w / 38));
+
+    ctx.font = `bold ${fontSize}px Arial`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const hue = 320 + (i % 35);
+
+    ctx.fillStyle = `hsla(${hue}, 95%, 82%, ${progress})`;
+
+    ctx.fillText(word, x, y);
+  });
+
+  ctx.restore();
+
+  requestAnimationFrame(drawHeart);
+}
+
+makeHeart();
+resizeCanvas();
+
+requestAnimationFrame(drawHeart);
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  makeHeart();
+});
+
+// СЮРПРИЗ
+
+function showSurprise() {
+  const surprise = document.getElementById("surprise");
+
+  surprise.style.display = "block";
+
+  setTimeout(() => {
+    surprise.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 100);
+}
+
+// СНЕГ
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+
+  const flake = document.createElement("div");
+
+  flake.className = "flake";
+  flake.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (8 + Math.random() * 13) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+  flake.style.animationDelay = (-Math.random() * 15) + "s";
+
+  snow.appendChild(flake);
+}
+
 </script>
+
 </body>
 </html>
+
+  
