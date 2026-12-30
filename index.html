@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей Дианы ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at top,#40152f,#180b20 65%,#090711);
+ color:white;font-family:Georgia,serif;text-align:center;
+ padding:35px 16px 50px
+}
+.snow{position:fixed;top:-15px;color:white;opacity:.75;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.content{position:relative;z-index:1;max-width:550px;margin:auto}
+.small-title{color:#ffc2dc;letter-spacing:4px;font-size:12px;text-transform:uppercase;margin-top:15px}
+h1{font-size:clamp(32px,8vw,49px);font-weight:normal;margin:15px 0 8px;color:#ffe5ef;text-shadow:0 0 20px #ff4f91}
+.subtitle{color:#e8b7cd;font-size:16px;margin-bottom:10px}
+.heart-wrap{width:min(88vw,390px);margin:20px auto 10px;animation:heartbeat 1.7s ease-in-out infinite;filter:drop-shadow(0 0 18px #ff3989)}
+.heart{width:100%;height:auto;overflow:visible}
+.heart-words{font-family:Georgia,serif;font-size:17px;fill:#fff0f6;letter-spacing:1px;opacity:.95}
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.055)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.035)}
+ 60%{transform:scale(1)}
+}
+.hint{color:#f5c1d8;font-size:13px;margin:12px 0 35px}
+.message{
+ background:rgba(255,225,239,.08);
+ border:1px solid rgba(255,174,211,.3);
+ border-radius:22px;padding:27px 23px;
+ box-shadow:0 0 35px rgba(255,47,130,.12);
+ backdrop-filter:blur(8px)
+}
+.message h2{color:#ffb6d5;font-size:25px;font-weight:normal;margin-bottom:20px}
+.message p{color:#f6dce8;line-height:1.8;font-size:16px;margin-bottom:13px}
+.signature{color:#ffb6d5!important;font-size:19px!important;margin-top:23px}
+.footer{color:#a9859c;font-size:12px;margin-top:28px;letter-spacing:1px}
+button{
+ background:linear-gradient(135deg,#ff6ca8,#d92c79);
+ border:none;border-radius:30px;padding:14px 26px;
+ color:white;font-size:15px;margin-top:24px;cursor:pointer;
+ box-shadow:0 0 20px #ff4b94
+}
+#surprise{display:none;color:#ffd1e4;font-size:17px;line-height:1.7;margin-top:20px;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="snow-container"></div>
+<main class="content">
+ <div class="small-title">A little piece of my heart</div>
+ <h1>Для моей Дианы</h1>
+ <div class="subtitle">Одно сердце. Тысячи способов сказать одно и то же.</div>
+
+ <div class="heart-wrap">
+  <svg class="heart" viewBox="0 0 512 470" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <clipPath id="heartClip">
+     <path d="M256 450 C220 410 25 280 25 150 C25 45 165 5 256 115 C347 5 487 45 487 150 C487 280 292 410 256 450Z"/>
+    </clipPath>
+    <linearGradient id="heartColor" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#ff9bc6"/>
+     <stop offset="50%" stop-color="#ed397e"/>
+     <stop offset="100%" stop-color="#9f174f"/>
+    </linearGradient>
+   </defs>
+   <path d="M256 450 C220 410 25 280 25 150 C25 45 165 5 256 115 C347 5 487 45 487 150 C487 280 292 410 256 450Z" fill="url(#heartColor)"/>
+   <g clip-path="url(#heartClip)" class="heart-words">
+    <text x="20" y="115">I LOVE YOU • TE AMO • JE T'AIME</text>
+    <text x="20" y="145">Я ТЕБЯ ЛЮБЛЮ • TI AMO</text>
+    <text x="20" y="175">ICH LIEBE DICH • 사랑해</text>
+    <text x="20" y="205">Я ТЕБЕ КОХАЮ • LOVE YOU</text>
+    <text x="20" y="235">愛してる • TE QUIERO</text>
+    <text x="20" y="265">ILY • Я ТЕБЯ ЛЮБЛЮ</text>
+    <text x="20" y="295">EU TE AMO • TI AMO</text>
+    <text x="20" y="325">MON AMOUR • I LOVE YOU</text>
+    <text x="20" y="355">Я ТЕБЯ ЛЮБЛЮ • TE AMO</text>
+    <text x="20" y="385">FOREVER • ALWAYS • ❤️</text>
+   </g>
+  </svg>
+ </div>
+
+ <div class="hint">Каждое слово здесь — о тебе ❤️</div>
+
+ <section class="message">
+  <h2>Моя любимая Диана</h2>
+  <p>Знаешь, я не всегда умею правильно подбирать слова, но есть кое-что, в чём я уверен.</p>
+  <p>Я очень рад, что мы снова нашли друг друга. Мне дороги наши объятия, наши разговоры, наши смешные моменты и даже простое время рядом.</p>
+  <p>Мне не нужно ничего идеального. Я просто хочу, чтобы мы были счастливы, поддерживали друг друга и создавали свои маленькие воспоминания.</p>
+  <p>Пусть впереди у нас будет ещё очень много совместных дней, приключений, улыбок и поводов обниматься.</p>
+  <p>Спасибо, что ты есть в моей жизни. Я люблю тебя. ❤️</p>
+  <p class="signature">Твой ❤️</p>
+ </section>
+
+ <button onclick="showSurprise()">Нажми сюда ❤️</button>
+ <div id="surprise">И если бы мне пришлось выбирать снова, я бы всё равно хотел встретить именно тебя. ❤️</div>
+ <div class="footer">MADE WITH LOVE • 2027</div>
+</main>
+
+<script>
+const snow=document.getElementById("snow-container");
+for(let i=0;i<35;i++){
+ const flake=document.createElement("div");
+ flake.className="snow";
+ flake.textContent="❄";
+ flake.style.left=Math.random()*100+"vw";
+ flake.style.fontSize=(8+Math.random()*14)+"px";
+ flake.style.animationDuration=(6+Math.random()*10)+"s";
+ flake.style.animationDelay=(-Math.random()*15)+"s";
+ snow.appendChild(flake);
+}
+function showSurprise(){
+ document.getElementById("surprise").style.display="block";
+}
+</script>
+</body>
+</html>
